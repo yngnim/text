@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>텍스트 표시</title>
+  <title>Text Display</title>
   <style>
     * {
       margin: 0;
@@ -12,7 +12,7 @@
     }
 
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: #f5f5f5;
       min-height: 100vh;
       padding: 20px;
@@ -145,21 +145,21 @@
 <body>
   <div class="input-panel" id="inputPanel">
     <div class="panel-header">
-      <span class="panel-title">텍스트 입력</span>
-      <button class="toggle-btn" id="toggleBtn" title="입력창 접기/펼치기">−</button>
+      <span class="panel-title">Input</span>
+      <button class="toggle-btn" id="toggleBtn" title="Toggle panel">−</button>
     </div>
     <div class="input-content">
-      <textarea id="textInput" placeholder="여기에 텍스트를 입력하세요..."></textarea>
+      <textarea id="textInput" placeholder="Enter text here..."></textarea>
       <div class="btn-row">
-        <button class="submit-btn" id="submitBtn">확인</button>
-        <button class="clear-btn" id="clearBtn">지우기</button>
+        <button class="submit-btn" id="submitBtn">Submit</button>
+        <button class="clear-btn" id="clearBtn">Clear</button>
       </div>
     </div>
   </div>
 
   <div class="display-area">
     <div class="display-text" id="displayText">
-      <span class="placeholder">텍스트를 입력하고 확인을 누르세요</span>
+      <span class="placeholder">Enter text and click Submit</span>
     </div>
   </div>
 
@@ -181,7 +181,6 @@
       if (text) {
         displayText.innerHTML = '';
         displayText.textContent = text;
-        // 자동으로 입력창 최소화
         inputPanel.classList.add('minimized');
         toggleBtn.textContent = '+';
       }
@@ -189,10 +188,9 @@
 
     clearBtn.addEventListener('click', () => {
       textInput.value = '';
-      displayText.innerHTML = '<span class="placeholder">텍스트를 입력하고 확인을 누르세요</span>';
+      displayText.innerHTML = '<span class="placeholder">Enter text and click Submit</span>';
     });
 
-    // Ctrl+Enter로 확인
     textInput.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.key === 'Enter') {
         submitBtn.click();
