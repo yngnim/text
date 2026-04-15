@@ -143,7 +143,7 @@
   </style>
 </head>
 <body>
-  <div class="input-panel" id="inputPanel">
+  <div class="input-panel" id="inputPanel" translate="no">
     <div class="panel-header">
       <span class="panel-title">Input</span>
       <button class="toggle-btn" id="toggleBtn" title="Toggle panel">−</button>
@@ -157,11 +157,11 @@
     </div>
   </div>
 
-  <div class="display-area">
-    <div class="display-text" id="displayText">
+  <article class="display-area" lang="en" translate="yes">
+    <p class="display-text" id="displayText">
       <span class="placeholder">Enter text and click Submit</span>
-    </div>
-  </div>
+    </p>
+  </article>
 
   <script>
     const inputPanel = document.getElementById('inputPanel');
@@ -179,10 +179,18 @@
     submitBtn.addEventListener('click', () => {
       const text = textInput.value.trim();
       if (text) {
-        displayText.innerHTML = '';
-        displayText.textContent = text;
+        // 각 문단을 span 태그로 감싸서 삽입
+        const paragraphs = text.split('\n').filter(p => p.trim());
+        displayText.innerHTML = paragraphs
+          .map(p => `<span lang="en" translate="yes">${escapeHtml(p)}</span>`)
+          .join('<br><br>');
+        
         inputPanel.classList.add('minimized');
         toggleBtn.textContent = '+';
+        
+        // DOM 변경 알림을 위해 클래스 토글
+        displayText.classList.add('updated');
+        setTimeout(() => displayText.classList.remove('updated'), 100);
       }
     });
 
@@ -196,6 +204,12 @@
         submitBtn.click();
       }
     });
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
   </script>
 </body>
 </html>
