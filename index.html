@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>텍스트 표시</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .input-panel {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .input-panel.minimized {
+      padding: 10px 20px;
+    }
+
+    .input-panel.minimized .input-content {
+      display: none;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .input-panel.minimized .panel-header {
+      margin-bottom: 0;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      color: #888;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background: #eee;
+    }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1.6;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #007aff;
+    }
+
+    .btn-row {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .submit-btn {
+      background: #007aff;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #0056b3;
+    }
+
+    .clear-btn {
+      background: #eee;
+      color: #333;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: #ddd;
+    }
+
+    .display-area {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      min-height: 200px;
+    }
+
+    .display-text {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #333;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .placeholder {
+      color: #aaa;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="input-panel" id="inputPanel">
+    <div class="panel-header">
+      <span class="panel-title">텍스트 입력</span>
+      <button class="toggle-btn" id="toggleBtn" title="입력창 접기/펼치기">−</button>
+    </div>
+    <div class="input-content">
+      <textarea id="textInput" placeholder="여기에 텍스트를 입력하세요..."></textarea>
+      <div class="btn-row">
+        <button class="submit-btn" id="submitBtn">확인</button>
+        <button class="clear-btn" id="clearBtn">지우기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="display-area">
+    <div class="display-text" id="displayText">
+      <span class="placeholder">텍스트를 입력하고 확인을 누르세요</span>
+    </div>
+  </div>
+
+  <script>
+    const inputPanel = document.getElementById('inputPanel');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const textInput = document.getElementById('textInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const displayText = document.getElementById('displayText');
+
+    toggleBtn.addEventListener('click', () => {
+      inputPanel.classList.toggle('minimized');
+      toggleBtn.textContent = inputPanel.classList.contains('minimized') ? '+' : '−';
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const text = textInput.value.trim();
+      if (text) {
+        displayText.innerHTML = '';
+        displayText.textContent = text;
+        // 자동으로 입력창 최소화
+        inputPanel.classList.add('minimized');
+        toggleBtn.textContent = '+';
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      textInput.value = '';
+      displayText.innerHTML = '<span class="placeholder">텍스트를 입력하고 확인을 누르세요</span>';
+    });
+
+    // Ctrl+Enter로 확인
+    textInput.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') {
+        submitBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
