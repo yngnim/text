@@ -179,15 +179,15 @@
     submitBtn.addEventListener('click', () => {
       const text = textInput.value.trim();
       if (text) {
-        // 각 문단을 span 태그로 감싸서 삽입
+        // 각 문단을 span 태그로 감싸서 삽입 (번역기 친화)
         const paragraphs = text.split('\n').filter(p => p.trim());
         displayText.innerHTML = paragraphs
           .map(p => `<span lang="en" translate="yes">${escapeHtml(p)}</span>`)
           .join('<br><br>');
-        
+
         inputPanel.classList.add('minimized');
         toggleBtn.textContent = '+';
-        
+
         // DOM 변경 알림을 위해 클래스 토글
         displayText.classList.add('updated');
         setTimeout(() => displayText.classList.remove('updated'), 100);
@@ -210,6 +210,28 @@
       div.textContent = text;
       return div.innerHTML;
     }
+
+    // URL hash로 외부에서 텍스트 주입: #data=<urlencoded base64>&t=<nonce>
+    // (Obsidian Lemon Stats 플러그인의 "Text Display로 보내기" 명령에서 사용)
+    // t 파라미터는 같은 텍스트 두 번 보내도 hashchange 이벤트 보장용
+    function applyHash() {
+      const hash = window.location.hash;
+      if (!hash.startsWith('#')) return;
+      const params = new URLSearchParams(hash.slice(1));
+      const encoded = params.get('data');
+      if (!encoded) return;
+      try {
+        const text = new TextDecoder().decode(
+          Uint8Array.from(atob(encoded), c => c.charCodeAt(0))
+        );
+        textInput.value = text;
+        submitBtn.click();
+      } catch (e) {
+        console.error('hash decode failed:', e);
+      }
+    }
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
   </script>
 </body>
 </html>
